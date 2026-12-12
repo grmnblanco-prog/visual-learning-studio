@@ -1,0 +1,6 @@
+{
+  "name": "Visual Learning Studio",
+  "description": "Estudio interactivo de producción educativa con IA que transforma fuentes de conocimiento en carruseles, mapas mentales, sketchnotes, infografías, presentaciones, guiones y evaluaciones editables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

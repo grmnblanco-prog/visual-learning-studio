@@ -1,0 +1,127 @@
+# PROMPT FASE 1 (GOOGLE AI STUDIO) — Visual Learning Studio
+
+Actúa como un arquitecto de software senior e ingeniero full-stack/frontend experto en React, TypeScript, diseño UX/UI educativo e integración con la API de Gemini (`@google/genai`).
+
+Tu objetivo es construir la **Fase 1 funcional (Frontend + Motor de IA en navegador)** de **Visual Learning Studio**: un estudio interactivo de producción educativa que transforma fuentes de conocimiento en experiencias visuales y didácticas editables.
+
+> **Nota de arquitectura (muy importante):** Esta versión correrá en el navegador (React + Vite + TypeScript) como primera fase de un sistema más grande que luego se conectará a un backend local en Python/FastAPI. Por ello, **desacopla completamente** la interfaz de los servicios de persistencia e IA mediante interfaces limpias en `src/services/`, y **no simules** funciones que requieren servidor (como FFmpeg, Remotion, Playwright o conversión nativa a PPTX/DOCX/MP4). Todo lo que aparezca en la UI de esta fase debe funcionar de verdad en el navegador.
+
+---
+
+## 1. STACK Y REQUISITOS TÉCNICOS (FASE 1)
+
+- **Framework:** React 18+ con TypeScript estricto y Vite.
+- **Estilos:** Tailwind CSS, diseño limpio de estudio creativo (inspirado en herramientas profesionales de diseño/producción, no un dashboard genérico), con soporte real de **modo claro y modo oscuro**.
+- **Iconos:** `lucide-react`.
+- **IA:** SDK oficial `@google/genai` usando la API key del entorno de AI Studio (`process.env.API_KEY` o la configuración estándar del entorno). Usa salidas JSON estructuradas (`responseSchema`) para el motor de conocimiento y generación de productos.
+- **Renderizado visual y exportación en navegador:**
+  - Carruseles e Infografías: renderizado SVG/HTML de alta calidad + exportación real a **PNG** (individual o por lote) y **PDF** (puedes usar `html-to-image` + `jspdf`, o renderizado Canvas/SVG nativo sin dependencias frágiles).
+  - Mapas mentales y Sketchnotes: SVG interactivo (puedes usar `roughjs` o trazos SVG orgánicos para el estilo manuscrito de sketchnotes) con zoom, paneo y exportación real a **SVG** y **PNG**.
+  - Textos, guías, guiones y datos: exportación real a **Markdown**, **HTML** y **JSON estructurado**.
+- **Idioma de la interfaz:** Español.
+
+---
+
+## 2. ARQUITECTURA DESACOPLADA (PREPARADA PARA FASE 2)
+
+Organiza el proyecto en carpetas limpias:
+
+- `src/types/` — Modelo de datos completo (`Project`, `Source`, `SourceSegment`, `KnowledgeGraph`, `Concept`, `Definition`, `Claim`, `Evidence`, `Example`, `Procedure`, `Relationship`, `LearningObjective`, `Question`, `Citation`, `Production`, `Carousel`, `CarouselSlide`, `MindMap`, `Sketchnote`, `Infographic`, `Presentation`, `Script`, `Storyboard`, `Assessment`, `Template`, `VersionSnapshot`, `ApprovalState`).
+- `src/services/storage/` — Repositorio de persistencia (`StorageRepository`) implementado con `IndexedDB` (con respaldo en `localStorage` para preferencias) y funciones de **exportar/importar copia de seguridad completa del proyecto en `.vls.json`**.
+- `src/services/ai/` — Adaptador de IA (`AIProviderAdapter`) con implementación `GeminiAIProvider`. Separar métodos por capacidad:
+  - `extractKnowledge(segments, projectConfig)`
+  - `analyzeImageSource(fileData, prompt)`
+  - `generateCarousel(knowledge, templateConfig, projectConfig)`
+  - `generateVisualSynthesis(type: 'sketchnote' | 'infographic' | 'mindmap', knowledge, config)`
+  - `generatePresentation(knowledge, config)`
+  - `generateScriptAndStoryboard(knowledge, config)`
+  - `generateStudyAndAssessment(knowledge, config)`
+  - `regeneratePartial(production, targetId, instruction, preserveManualEdits)`
+  - Registrar en cada ejecución el modelo usado, fecha y estado (`AIExecutionLog`), con manejo claro de errores y reintentos.
+- `src/services/export/` — Exportadores reales en cliente (PNG, SVG, PDF, HTML, Markdown, JSON).
+- `src/components/` y `src/features/` — Módulos independientes por dominio (`dashboard`, `projects`, `ingestion`, `knowledge`, `carousel-editor`, `mindmap-editor`, `sketchnote-infographic`, `presentation-editor`, `audiovisual-planner`, `assessment-studio`, `templates`).
+
+---
+
+## 3. EXPERIENCIA DE USUARIO Y NAVEGACIÓN
+
+### 3.1 Panel Principal (Dashboard)
+- Resumen de proyectos y estado de producciones.
+- Proyectos recientes y acceso rápido para crear nuevo proyecto.
+- Biblioteca de plantillas favoritas.
+- Indicador de almacenamiento local usado y botón para importar/exportar respaldo `.vls.json`.
+
+### 3.2 Gestión de Proyectos
+Cada proyecto debe permitir crear/editar:
+- Nombre, descripción, categoría, idioma de salida, público objetivo, nivel de profundidad (`básico`, `intermedio`, `avanzado`), objetivos de aprendizaje.
+- Reglas de automatización guiada (qué pasos requieren aprobación humana antes de pasar al siguiente).
+
+### 3.3 Espacio de Trabajo del Proyecto (3 paneles + barra superior)
+1. **Panel izquierdo:** Fuentes importadas y navegación entre productos del proyecto.
+2. **Área central amplia:**
+   - Vista **Motor de Conocimiento** (mapa estructurado de conceptos, definiciones, afirmaciones, procedimientos, glosario y citas trazables).
+   - **Editores especializados por producto** (NO uses una misma pantalla genérica para todos): cada formato tiene su propio editor visual e interactivo.
+3. **Panel derecho contextual:** Propiedades del elemento seleccionado, referencias/citas hacia el fragmento original (`SourceSegment`), historial de versiones y controles de **Revisión / Aprobación**.
+
+---
+
+## 4. MÓDULOS FUNCIONALES OBLIGATORIOS (TODOS REALES EN NAVEGADOR)
+
+### 4.1 Ingesta de Fuentes (Browser-Native)
+Soportar carga múltiple y arrastrar/soltar de:
+- **Texto pegado / notas** y archivos `.txt`, `.md`, `.csv`, `.html`.
+- **Imágenes** (`.png`, `.jpg`, `.webp`): extracción de texto, diagramas y conceptos mediante Gemini multimodal.
+- **Documentos `.pdf`**: extracción de texto o envío multimodal a Gemini (con advertencia clara del límite de tamaño en navegador).
+- **Detección de duplicados** (hash simple de contenido), extracción de metadatos, **segmentación en `SourceSegment`** con identificadores de sección/página y conservación estricta de referencias.
+
+### 4.2 Motor Central de Conocimiento
+A partir de los `SourceSegment`, generar y permitir **editar manualmente**:
+- Resumen estructurado y secuencia de aprendizaje sugerida.
+- **Conceptos** principales/secundarios, **Definiciones**, **Afirmaciones + Evidencia**, **Ejemplos**, **Procedimientos** paso a paso, **Relaciones**, **Glosario**, **Preguntas abiertas** y **Contradicciones** detectadas.
+- **Trazabilidad y rigor:** cada ítem debe guardar `citation` (`sourceId`, `segmentId`, fragmento textual) y distinguir explícitamente entre `origen: "fuente"` vs `origen: "inferencia_ia"`. Nunca inventar citas.
+- **Aprobación humana:** el usuario puede editar, validar o marcar para revisar cada ítem antes de producir materiales.
+
+### 4.3 Editor de Carruseles Educativos (Módulo Estrella)
+Editor visual completo y responsivo con:
+- **Estructura narrativa:** Portada, diapositivas de desarrollo, resumen/conclusiones y llamada a la acción (CTA).
+- **Formatos:** Vertical redes (`1080x1350`), Cuadrado (`1080x1080`), Story (`1080x1920`) con previsualización escalada real.
+- **Edición directa por diapositiva:** título, subtítulo, cuerpo/viñetas, etiqueta superior, pie/autor, numeración automática (`01/08`), diseño de layout (centrado, dividido, tarjeta destacada, cita, pasos), paleta de colores, tipografía y estilo visual.
+- **Reordenamiento** (subir/bajar o drag & drop), duplicar, añadir/eliminar diapositivas y regeneración parcial con IA de una sola diapositiva preservando las editadas manualmente.
+- **Exportación real:** Descargar diapositiva actual en **PNG**, descargar todas las diapositivas en **PNG** o un documento **PDF** multipágina listo para publicar (ej. LinkedIn/Instagram).
+
+### 4.4 Mapas Mentales y Conceptuales Interactivos
+- Generación automática de nodos y relaciones desde el Motor de Conocimiento.
+- Lienzo SVG interactivo con **zoom, desplazamiento (pan) y arrastre de nodos**.
+- Edición de texto, color, agrupación, creación/eliminación de nodos y enlaces con etiquetas de relación.
+- Botón de auto-organización (layout jerárquico / radial) y exportación real a **SVG** y **PNG**.
+
+### 4.5 Sketchnotes e Infografías
+- **Sketchnotes:** Generación de láminas SVG con estética orgánica de notas visuales (bloques dibujados, conectores curvos, flechas, iconos vectoriales, palabras clave destacadas y jerarquía visual — evitar tarjetas corporativas planas). Estilos seleccionables: *Notas manuscritas*, *Cuaderno de estudio*, *Técnico*, *Minimalista* y *Editorial*. Configuración de orientación, densidad y paleta.
+- **Infografías:** Estructuras seleccionables (*Cronológica, Comparativa, Jerárquica, Procesos, Estadística, Causa y efecto*) con edición de bloques y textos.
+- **Exportación real** a **SVG** y **PNG**.
+
+### 4.6 Presentaciones, Guiones y Storyboards
+- **Presentaciones:** Diapositivas generadas desde el conocimiento validado, con **notas del presentador**, citas a las fuentes, reordenamiento, temas visuales y vista previa de presentación en pantalla completa. Exportación a **PDF** y **HTML**.
+- **Guiones y Storyboards:** Generador de guiones configurables (duración, público, tono, ritmo) + tablero de escenas (`Storyboard`) con número de escena, duración estimada, objetivo didáctico, texto en pantalla, narración, indicaciones visuales y transición. Permite editar, duplicar, eliminar y reordenar escenas, y exportar el paquete de producción en **Markdown / JSON**.
+- *Nota de honestidad:* Para renderizado de video MP4 (Remotion/FFmpeg), capturas Playwright y narración de audio avanzada, incluir un panel informativo de **"Preparado para Fase 2 (Backend Local)"** que permita previsualizar la secuencia de escenas en el navegador y exportar el JSON del storyboard sin botones falsos.
+
+### 4.7 Guías de Estudio, Manuales y Evaluación
+- **Manuales / Tutoriales paso a paso:** Objetivos, requisitos previos, instrucciones numeradas, advertencias, solución de problemas y glosario. Exportables a **Markdown** y **HTML**.
+- **Evaluación y Aprendizaje:**
+  - Cuestionario interactivo (opción múltiple y preguntas abiertas con retroalimentación generada por IA usando el conocimiento del proyecto).
+  - **Flashcards** interactivas (volteo de tarjeta + marcado de dominio).
+  - Configuración de dificultad y número de preguntas.
+
+### 4.8 Plantillas, Versionado y Preservación de Cambios
+- Biblioteca de plantillas reutilizables (carruseles, sketchnotes, infografías, presentaciones) con creación, duplicación y favoritos.
+- Historial de versiones (`VersionSnapshot`) por producto para comparar/restaurar estados anteriores.
+- **Regla de oro:** Si el usuario edita manualmente un slide, nodo o bloque (marcado como `isManuallyEdited`), cualquier regeneración parcial o actualización de IA debe respetar ese contenido salvo que el usuario autorice sobrescribirlo.
+
+---
+
+## 5. CRITERIOS DE CALIDAD ANTES DE DAR POR TERMINADA LA RESPUESTA
+
+1. Verifica que **no existan errores de TypeScript** ni importaciones rotas.
+2. Verifica que **todos los botones y flujos visibles funcionen** de principio a fin: crear proyecto → cargar fuente → extraer conocimiento → aprobar → generar al menos un carrusel, un mapa mental, un sketchnote/infografía, un guion/storyboard y un cuestionario → editar manualmente → exportar archivo real.
+3. Incluye un proyecto de ejemplo precargado o botón **"Cargar proyecto de demostración"** (usando datos reales de ejemplo bien estructurados) para poder probar los editores inmediatamente incluso antes de subir archivos.
+4. Mantén el código modular y bien tipado para facilitar la futura conexión con FastAPI en la Fase 2.

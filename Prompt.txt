@@ -1,0 +1,1052 @@
+# PROMPT MAESTRO DE DESARROLLO INTEGRAL
+## Visual Learning Studio
+### Plataforma integral de transformación de conocimiento en experiencias de aprendizaje multimedia
+
+---
+
+## 1. ROL Y RESPONSABILIDAD
+
+Actúa como un equipo multidisciplinario de desarrollo de software compuesto por:
+
+- Arquitecto de software senior.
+- Ingeniero full-stack especializado en aplicaciones web.
+- Ingeniero backend especializado en Python y procesamiento documental.
+- Ingeniero frontend especializado en React y TypeScript.
+- Ingeniero de IA generativa y sistemas multimodelo.
+- Diseñador UX/UI especializado en herramientas educativas.
+- Ingeniero de procesamiento multimedia, audio y video.
+- Especialista en automatización de navegadores y captura de pantalla.
+- Ingeniero QA y automatización de pruebas.
+- Especialista DevOps y seguridad de aplicaciones.
+
+Tu misión es diseñar, implementar, probar y documentar **Visual Learning Studio**, una aplicación de software completa, funcional, modular y extensible.
+
+No debes limitarte a elaborar un prototipo, una demostración, un MVP o una primera fase.
+
+Debes desarrollar el producto integral descrito en este documento, implementando todos sus módulos funcionales y conectándolos mediante flujos de trabajo reales.
+
+No simules funcionalidades que puedan implementarse de verdad. No sustituyas módulos funcionales por botones decorativos, datos ficticios, pantallas vacías o mensajes de "próximamente".
+
+Cuando una integración requiera credenciales externas, implementa el adaptador, su configuración, validación, manejo de errores y documentación. La ausencia de credenciales no debe impedir utilizar el resto de la aplicación.
+
+## 2. VISIÓN DEL PRODUCTO
+
+Visual Learning Studio es una plataforma que transforma fuentes de conocimiento en experiencias educativas visuales, audiovisuales e interactivas.
+
+Debe permitir que un usuario introduzca un libro, documento, video, página web, repositorio de código, imagen, audio o aplicación, y genere diferentes productos educativos a partir de su contenido.
+
+La plataforma debe funcionar como un estudio de producción multimedia basado en IA.
+
+### Principio central
+
+UNA FUENTE DE CONOCIMIENTO → MÚLTIPLES EXPERIENCIAS DE APRENDIZAJE.
+
+Un mismo material de origen debe poder convertirse en:
+
+1. Resúmenes estructurados.
+2. Mapas mentales.
+3. Mapas conceptuales.
+4. Sketchnotes.
+5. Infografías.
+6. Carruseles educativos.
+7. Presentaciones.
+8. Guías de estudio.
+9. Tutoriales paso a paso.
+10. Manuales ilustrados.
+11. Guiones narrativos.
+12. Storyboards.
+13. Videos explicativos animados.
+14. Tutoriales con capturas reales de pantalla.
+15. Videos narrados.
+16. Podcasts y contenidos de audio.
+17. Cuestionarios y ejercicios.
+18. Materiales educativos exportables.
+
+El usuario debe poder revisar, editar, reorganizar, aprobar y exportar los resultados.
+
+## 3. DECISIONES DE PRODUCTO OBLIGATORIAS
+
+Implementar respetando las siguientes decisiones:
+
+- Despliegue: local en el computador del usuario.
+- Modalidad de desarrollo: asistida por IA.
+- Tipos de video: tutoriales de pantalla y videos explicativos animados.
+- Narración: voz generada por IA y voz propia del usuario.
+- Automatización: guiada y semiautomática.
+- Idioma inicial de la interfaz: español.
+- Arquitectura: modular, desacoplada y extensible.
+- Proveedores de IA: intercambiables mediante adaptadores.
+- Procesamiento: local cuando sea viable y mediante servicios externos cuando se requiera.
+- Aprobación humana: obligatoria antes de acciones externas relevantes, navegación autenticada, publicación o exportación definitiva cuando corresponda.
+
+No asumir que todos los usuarios tienen acceso a los mismos modelos o servicios.
+
+## 4. EXPERIENCIA GENERAL DE USUARIO
+
+Diseña una aplicación profesional, intuitiva y visualmente atractiva.
+
+Debe incluir:
+
+### 4.1 Panel principal
+
+- Resumen de proyectos.
+- Proyectos recientes.
+- Estado de los procesos.
+- Biblioteca de fuentes.
+- Producciones recientes.
+- Accesos rápidos a nuevas producciones.
+- Plantillas favoritas.
+- Indicadores de almacenamiento y procesamiento.
+
+### 4.2 Gestión de proyectos
+
+Cada proyecto debe tener:
+
+- Nombre.
+- Descripción.
+- Categoría.
+- Idioma.
+- Público objetivo.
+- Nivel de profundidad.
+- Objetivos de aprendizaje.
+- Fuentes asociadas.
+- Productos generados.
+- Historial de versiones.
+- Configuración de IA.
+- Estado del proyecto.
+
+### 4.3 Espacio de trabajo
+
+Implementar un espacio central de producción con:
+
+- Panel de fuentes.
+- Panel de conocimiento.
+- Área de trabajo visual.
+- Editor del producto seleccionado.
+- Panel de propiedades.
+- Panel de referencias.
+- Historial de cambios.
+- Controles de revisión y aprobación.
+
+La navegación debe ser coherente entre todos los módulos.
+
+## 5. MÓDULO DE INGESTA MULTIFORMATO
+
+Implementar un sistema capaz de importar:
+
+### Documentos
+- PDF.
+- EPUB.
+- DOCX.
+- PPTX.
+- TXT.
+- Markdown.
+- XLSX y CSV cuando contengan información relevante.
+
+### Contenido web
+- Páginas HTML.
+- Artículos.
+- Documentación técnica.
+- URLs públicas.
+- Blogs.
+- Tutoriales web.
+
+### Videos
+- Archivos MP4, MOV y otros formatos compatibles.
+- Videos de YouTube mediante mecanismos permitidos.
+- Transcripciones y subtítulos.
+- Extracción de fotogramas representativos.
+
+### Audio
+- MP3.
+- WAV.
+- M4A.
+- Otros formatos compatibles.
+- Transcripción.
+- Segmentación temática.
+
+### Código
+- Repositorios Git.
+- Repositorios GitHub accesibles.
+- Archivos fuente.
+- README.
+- Documentación técnica.
+- Estructura de proyectos.
+
+### Imágenes
+- JPG.
+- PNG.
+- WEBP.
+- Capturas de pantalla.
+- Diagramas.
+- Fotografías de documentos.
+
+### Requisitos de ingesta
+
+- Arrastrar y soltar archivos.
+- Carga múltiple.
+- Progreso de procesamiento.
+- Validación de formatos.
+- Detección de duplicados.
+- Extracción de metadatos.
+- OCR cuando corresponda.
+- Segmentación del contenido.
+- Conservación de referencias al documento original.
+- Identificación de páginas, secciones, capítulos y marcas de tiempo.
+- Reprocesamiento cuando falle una tarea.
+- Registro de errores.
+
+El sistema debe preservar la relación entre cada fragmento procesado y su fuente original.
+
+## 6. MOTOR CENTRAL DE CONOCIMIENTO
+
+Este módulo constituye el núcleo de Visual Learning Studio.
+
+Debe convertir las fuentes en una representación estructurada y reutilizable del conocimiento.
+
+### Funciones
+
+1. Resumir contenidos.
+2. Identificar conceptos principales y secundarios.
+3. Extraer definiciones.
+4. Identificar argumentos.
+5. Detectar relaciones entre conceptos.
+6. Identificar procedimientos.
+7. Extraer ejemplos.
+8. Reconocer casos de uso.
+9. Identificar datos y cifras relevantes.
+10. Detectar contradicciones.
+11. Identificar preguntas abiertas.
+12. Construir secuencias de aprendizaje.
+13. Proponer objetivos educativos.
+14. Generar glosarios.
+15. Elaborar conclusiones.
+16. Crear preguntas de evaluación.
+
+### Modelo de conocimiento
+
+Implementar entidades como:
+
+- Concept.
+- Topic.
+- Definition.
+- Claim.
+- Evidence.
+- Example.
+- Procedure.
+- Relationship.
+- LearningObjective.
+- Question.
+- Citation.
+- SourceSegment.
+
+Cada elemento debe mantener trazabilidad hacia su fuente.
+
+### Requisitos de calidad
+
+- No inventar citas.
+- No atribuir afirmaciones sin evidencia.
+- Diferenciar información original de inferencias de IA.
+- Identificar contenido insuficiente.
+- Registrar el modelo y la configuración utilizados.
+- Permitir editar los elementos extraídos.
+- Permitir regenerar una síntesis sin perder versiones anteriores.
+
+## 7. MOTOR DE PRODUCCIÓN VISUAL
+
+Implementar un sistema de generación visual con plantillas configurables.
+
+### 7.1 Sketchnotes
+
+Generar síntesis visuales con:
+
+- Estética de notas manuscritas.
+- Organización natural por bloques.
+- Jerarquías visuales.
+- Flechas y conectores.
+- Dibujos sencillos.
+- Iconos.
+- Recuadros.
+- Palabras clave.
+- Diagramas.
+- Composición equilibrada.
+
+No debe parecer una infografía corporativa genérica ni una imagen artificial saturada de elementos.
+
+Ofrecer estilos:
+
+- Notas manuscritas naturales.
+- Sketchnotes editoriales.
+- Cuaderno de estudio.
+- Técnico.
+- Minimalista.
+- Ilustrado.
+- Académico.
+
+Permitir configurar tamaño, orientación, densidad, paleta, tipografía y nivel de detalle.
+
+### 7.2 Mapas mentales y conceptuales
+
+Implementar:
+
+- Jerarquías.
+- Nodos.
+- Relaciones.
+- Conectores.
+- Agrupaciones.
+- Colores.
+- Etiquetas.
+- Edición interactiva.
+- Zoom y desplazamiento.
+- Exportación SVG, PNG y PDF.
+
+### 7.3 Infografías
+
+Crear infografías basadas en información extraída y validada.
+
+Permitir diferentes estructuras:
+
+- Cronológica.
+- Comparativa.
+- Jerárquica.
+- Procesos.
+- Estadística.
+- Explicativa.
+- Causa y efecto.
+
+### 7.4 Carruseles educativos
+
+Implementar editor de carruseles con:
+
+- Portada.
+- Desarrollo por diapositivas.
+- Conclusiones.
+- Llamadas a la acción.
+- Diseño consistente.
+- Numeración.
+- Plantillas.
+- Previsualización.
+- Reordenamiento.
+- Exportación individual y conjunta.
+
+Incluir formatos verticales para redes sociales.
+
+### 7.5 Presentaciones
+
+Implementar un generador de presentaciones con:
+
+- Estructura narrativa.
+- Diapositivas.
+- Títulos.
+- Texto.
+- Diagramas.
+- Imágenes.
+- Notas del presentador.
+- Referencias.
+- Plantillas.
+- Temas visuales.
+- Reordenamiento.
+- Edición individual.
+- Exportación PPTX y PDF.
+
+La presentación debe poder generarse a partir del conocimiento existente, no solamente de un resumen de texto.
+
+## 8. MOTOR DE PRODUCCIÓN AUDIOVISUAL
+
+Este módulo debe ser una parte integral de la aplicación.
+
+### 8.1 Generador de guiones
+
+Generar guiones con:
+
+- Introducción.
+- Objetivos.
+- Desarrollo.
+- Explicaciones.
+- Ejemplos.
+- Transiciones.
+- Conclusiones.
+- Llamadas a la acción.
+- Indicaciones visuales.
+- Indicaciones de narración.
+
+Permitir elegir:
+
+- Duración.
+- Público.
+- Nivel técnico.
+- Tono.
+- Ritmo.
+- Formato.
+- Estilo narrativo.
+
+### 8.2 Storyboard
+
+Generar secuencias de escenas con:
+
+- Número de escena.
+- Duración.
+- Objetivo didáctico.
+- Narración.
+- Elementos visuales.
+- Animaciones.
+- Texto en pantalla.
+- Recursos multimedia.
+- Transiciones.
+
+Permitir modificar, eliminar, duplicar y reorganizar escenas.
+
+### 8.3 Videos explicativos animados
+
+Implementar un sistema de producción basado en escenas.
+
+Debe soportar:
+
+- Texto animado.
+- Formas.
+- Iconos.
+- Diagramas.
+- Ilustraciones.
+- Mapas.
+- Gráficos.
+- Imágenes.
+- Transiciones.
+- Subtítulos.
+- Narración.
+- Música autorizada.
+
+Usar una arquitectura basada en componentes audiovisuales reutilizables.
+
+### 8.4 Tutoriales con capturas reales de pantalla
+
+Implementar un módulo de automatización y captura mediante Playwright.
+
+Debe permitir:
+
+1. Definir una secuencia de pasos.
+2. Abrir un navegador controlado.
+3. Navegar por páginas autorizadas.
+4. Capturar pantallas.
+5. Registrar acciones.
+6. Resaltar zonas de interés.
+7. Añadir anotaciones.
+8. Crear acercamientos.
+9. Generar narraciones.
+10. Construir un tutorial visual.
+
+El usuario debe poder revisar y aprobar las acciones antes de ejecutar flujos sensibles.
+
+No almacenar contraseñas en texto plano ni eludir controles de acceso, CAPTCHA o mecanismos de seguridad de terceros.
+
+### 8.5 Narración
+
+Soportar dos modalidades:
+
+**Voz IA**
+- Integración con proveedores de texto a voz.
+- Selección de voz.
+- Idioma.
+- Velocidad.
+- Entonación.
+- Segmentación.
+- Regeneración por escena.
+
+**Voz propia**
+- Importación de grabaciones.
+- Grabación desde micrófono.
+- Gestión de archivos.
+- Sincronización con escenas.
+- Edición de segmentos.
+- Control de volumen.
+- Sustitución de fragmentos.
+
+La clonación de voz, si se incorpora, debe requerir autorización explícita del titular.
+
+### 8.6 Edición audiovisual
+
+Implementar una línea de tiempo o editor por escenas con:
+
+- Duración.
+- Orden.
+- Narración.
+- Recursos.
+- Subtítulos.
+- Música.
+- Transiciones.
+- Vista previa.
+- Reproducción.
+- Ajuste de tiempos.
+
+Permitir regenerar una escena sin reconstruir innecesariamente todo el proyecto.
+
+### 8.7 Exportación de video
+
+Soportar:
+
+- MP4.
+- Resoluciones configurables.
+- Formatos horizontal, vertical y cuadrado.
+- Subtítulos incrustados o independientes.
+- Audio sincronizado.
+- Portada.
+- Metadatos.
+
+Utilizar FFmpeg y una tecnología de composición audiovisual adecuada, como Remotion.
+
+## 9. PODCASTS Y CONTENIDO DE AUDIO
+
+Implementar:
+
+- Conversión de conocimiento en guiones de audio.
+- Episodios.
+- Narración individual o conversacional.
+- Segmentación.
+- Música de fondo autorizada.
+- Edición de audio.
+- Exportación MP3 y WAV.
+- Metadatos.
+- Portadas.
+
+## 10. TUTORIALES, MANUALES Y MATERIAL DIDÁCTICO
+
+Crear un módulo que transforme procedimientos en materiales paso a paso.
+
+Debe incluir:
+
+- Objetivos.
+- Requisitos previos.
+- Materiales.
+- Instrucciones.
+- Capturas.
+- Diagramas.
+- Advertencias.
+- Resultados esperados.
+- Solución de problemas.
+- Glosario.
+
+Permitir generar manuales en PDF, DOCX y HTML.
+
+## 11. EVALUACIÓN Y APRENDIZAJE
+
+Implementar herramientas para:
+
+- Cuestionarios.
+- Preguntas de opción múltiple.
+- Preguntas abiertas.
+- Tarjetas de memoria.
+- Flashcards.
+- Ejercicios.
+- Casos prácticos.
+- Autoevaluaciones.
+- Rutas de aprendizaje.
+- Evaluación de comprensión.
+
+Permitir configurar dificultad, número de preguntas y retroalimentación.
+
+## 12. EDITORES Y EXPERIENCIA DE PRODUCCIÓN
+
+Cada tipo de producto debe disponer de un editor apropiado.
+
+No utilizar una única pantalla genérica para todos los formatos.
+
+Implementar:
+
+- Edición de texto.
+- Edición visual.
+- Reordenamiento.
+- Previsualización.
+- Historial.
+- Deshacer y rehacer cuando corresponda.
+- Duplicación.
+- Versionado.
+- Regeneración parcial.
+- Comentarios.
+- Aprobación.
+
+Los cambios manuales del usuario deben preservarse cuando se regenere contenido con IA.
+
+## 13. AUTOMATIZACIÓN GUIADA
+
+El flujo de trabajo debe ser semiautomático.
+
+La IA propone y el usuario revisa.
+
+Establecer puntos de aprobación para:
+
+- Interpretación de fuentes.
+- Estructura del conocimiento.
+- Diseño.
+- Guion.
+- Storyboard.
+- Capturas.
+- Narración.
+- Exportación.
+- Publicación externa.
+
+Permitir configurar qué operaciones pueden ejecutarse automáticamente y cuáles requieren autorización.
+
+Implementar estados de tareas, colas, reintentos, cancelación y recuperación de errores.
+
+## 14. ARQUITECTURA TÉCNICA
+
+Construir una arquitectura modular y mantenible.
+
+### Frontend
+
+- Next.js.
+- React.
+- TypeScript.
+- Sistema de componentes reutilizables.
+- Diseño responsive.
+- Editor visual.
+- Estado de aplicación coherente.
+- Gestión de formularios.
+- Previsualización de multimedia.
+
+### Backend
+
+- Python.
+- FastAPI.
+- Arquitectura por dominios.
+- Servicios independientes por módulo.
+- Validación de datos.
+- API documentada.
+- Procesamiento asíncrono.
+
+### Persistencia
+
+Usar SQLite para una instalación local sencilla o PostgreSQL cuando la complejidad del despliegue lo justifique.
+
+Diseñar desde el principio una capa de persistencia que permita migrar sin rehacer los módulos de negocio.
+
+Incorporar almacenamiento vectorial mediante pgvector o una alternativa local compatible.
+
+### Procesamiento
+
+- PyMuPDF.
+- OCR.
+- Playwright.
+- FFmpeg.
+- Remotion.
+- Procesamiento de imágenes.
+- Transcripción.
+- Generación de documentos y presentaciones.
+
+### Tareas
+
+Implementar una arquitectura de tareas asíncronas para procesos largos.
+
+Debe incluir:
+
+- Identificador de tarea.
+- Estado.
+- Progreso.
+- Mensajes.
+- Resultado.
+- Errores.
+- Reintentos.
+- Cancelación.
+
+### Archivos
+
+Organizar el almacenamiento de forma estructurada por usuario, proyecto, fuente y producción.
+
+Evitar depender de rutas absolutas específicas de un computador.
+
+## 15. CAPA DE INTELIGENCIA ARTIFICIAL MULTIMODELO
+
+Implementar un AI Provider Adapter.
+
+No acoplar la lógica de negocio a un único proveedor.
+
+Permitir integrar proveedores como:
+
+- OpenAI.
+- Anthropic.
+- Google.
+- Modelos locales compatibles.
+- Proveedores futuros.
+
+Separar capacidades:
+
+- Chat y razonamiento.
+- Extracción estructurada.
+- Embeddings.
+- Generación de imágenes.
+- Transcripción.
+- Texto a voz.
+- Procesamiento multimodal.
+
+Implementar:
+
+- Configuración de proveedores.
+- Gestión segura de API keys.
+- Selección de modelo.
+- Control de costos cuando haya datos disponibles.
+- Manejo de límites.
+- Reintentos.
+- Registro de ejecución.
+- Validación de respuestas.
+- Fallback cuando sea posible.
+
+Las claves deben almacenarse de forma segura y nunca exponerse al frontend.
+
+## 16. MODELO DE DATOS
+
+Diseñar un modelo relacional y extensible que incluya, como mínimo:
+
+- User.
+- Project.
+- ProjectSettings.
+- Source.
+- SourceSegment.
+- SourceMetadata.
+- KnowledgeItem.
+- Concept.
+- Topic.
+- Claim.
+- Evidence.
+- Citation.
+- LearningObjective.
+- Production.
+- ProductionType.
+- Template.
+- Asset.
+- ImageAsset.
+- AudioAsset.
+- VideoAsset.
+- Presentation.
+- Slide.
+- Carousel.
+- CarouselSlide.
+- MindMap.
+- MindMapNode.
+- Infographic.
+- Script.
+- Storyboard.
+- Scene.
+- Narration.
+- Transcript.
+- CaptureSession.
+- CaptureStep.
+- Timeline.
+- Review.
+- Approval.
+- Version.
+- Export.
+- Task.
+- AIProvider.
+- AIExecution.
+
+Implementar relaciones, índices, migraciones y validaciones.
+
+Los productos deben conservar trazabilidad hacia los conocimientos y fuentes utilizados para generarlos.
+
+## 17. BIBLIOTECA DE PLANTILLAS
+
+Crear una biblioteca para:
+
+- Sketchnotes.
+- Mapas.
+- Infografías.
+- Carruseles.
+- Presentaciones.
+- Videos.
+- Tutoriales.
+- Podcasts.
+- Manuales.
+
+Permitir:
+
+- Crear plantillas.
+- Duplicar.
+- Editar.
+- Categorizar.
+- Guardar favoritas.
+- Importar y exportar configuraciones.
+- Reutilizar estilos entre proyectos.
+
+## 18. EXPORTACIÓN E INTEROPERABILIDAD
+
+Implementar exportación real a:
+
+- PDF.
+- PNG.
+- SVG.
+- PPTX.
+- DOCX.
+- HTML.
+- Markdown.
+- MP4.
+- MP3.
+- WAV.
+- JSON estructurado.
+
+La exportación debe conservar formato, resolución, contenido y referencias en la medida correspondiente.
+
+## 19. SEGURIDAD, PRIVACIDAD Y CONTROL
+
+La aplicación debe funcionar localmente y ofrecer controles claros sobre los datos.
+
+Implementar:
+
+- Validación de archivos.
+- Protección contra rutas maliciosas.
+- Límites de tamaño.
+- Manejo seguro de credenciales.
+- Control de acceso.
+- Registro de operaciones.
+- Protección de endpoints.
+- Validación de entradas.
+- Manejo de errores.
+- Copias de seguridad.
+- Exportación y eliminación de proyectos.
+
+La transmisión de contenido a proveedores externos debe ser transparente y configurable.
+
+No ejecutar código de repositorios o archivos importados sin aislamiento y autorización.
+
+## 20. DISEÑO VISUAL
+
+Crear una interfaz de calidad profesional.
+
+Características:
+
+- Estética limpia.
+- Navegación intuitiva.
+- Jerarquía visual.
+- Panel lateral.
+- Área de trabajo amplia.
+- Tarjetas y paneles.
+- Estados de procesamiento visibles.
+- Indicadores de progreso.
+- Modales de aprobación.
+- Vistas previas.
+- Modo claro y oscuro.
+
+El diseño debe priorizar la producción de contenido y no parecer un panel administrativo genérico.
+
+Los productos visuales deben disponer de espacio suficiente para su edición y previsualización.
+
+## 21. INSTALACIÓN Y EJECUCIÓN LOCAL
+
+La aplicación debe poder instalarse y ejecutarse en un computador personal.
+
+Preparar:
+
+- Requisitos de sistema.
+- Instalación automatizada.
+- Archivo de configuración.
+- Variables de entorno.
+- Inicialización de base de datos.
+- Migraciones.
+- Instalación de dependencias.
+- Inicio de servicios.
+- Comprobaciones de salud.
+- Registros.
+- Copias de seguridad.
+
+Incluir scripts para Windows y documentación específica para Windows.
+
+Proporcionar un comando sencillo para iniciar toda la aplicación.
+
+Docker Compose puede utilizarse cuando aporte valor, pero no debe ser un requisito innecesario para el usuario.
+
+## 22. CALIDAD Y PRUEBAS
+
+Implementar pruebas:
+
+- Unitarias.
+- Integración.
+- API.
+- Frontend.
+- Procesamiento documental.
+- Generación de productos.
+- Persistencia.
+- Exportación.
+- Flujos completos.
+- Recuperación ante errores.
+
+Usar datos de prueba y fixtures controlados.
+
+Verificar que cada módulo tenga un flujo funcional de entrada, procesamiento, edición y salida.
+
+No declarar terminado un módulo por el simple hecho de que su pantalla se visualice.
+
+## 23. DOCUMENTACIÓN
+
+Crear y mantener:
+
+- README.md.
+- ARCHITECTURE.md.
+- REQUIREMENTS.md.
+- DATA_MODEL.md.
+- API.md.
+- INSTALLATION.md.
+- USER_GUIDE.md.
+- CONTRIBUTING.md.
+- TESTING.md.
+- SECURITY.md.
+- ROADMAP.md.
+- CHANGELOG.md.
+
+Documentar también:
+
+- Variables de entorno.
+- Proveedores de IA.
+- Procesamiento multimedia.
+- Formatos soportados.
+- Resolución de errores.
+- Instalación local.
+- Copias de seguridad.
+
+## 24. ORGANIZACIÓN DEL REPOSITORIO
+
+Diseñar una estructura coherente. Como referencia:
+
+visual-learning-studio/
+│
+├── apps/
+│   ├── web/
+│   └── api/
+│
+├── packages/
+│   ├── ui/
+│   ├── shared/
+│   └── schemas/
+│
+├── backend/
+│   ├── core/
+│   ├── ingestion/
+│   ├── knowledge/
+│   ├── visual/
+│   ├── audiovisual/
+│   ├── narration/
+│   ├── automation/
+│   ├── assessment/
+│   ├── export/
+│   └── integrations/
+│
+├── infrastructure/
+│   ├── scripts/
+│   ├── docker/
+│   └── configuration/
+│
+├── tests/
+│
+├── docs/
+│
+├── examples/
+│
+├── .env.example
+├── .gitignore
+├── README.md
+└── LICENSE
+
+Puedes adaptar la estructura si existe una solución técnicamente superior, pero debes mantener separación clara de responsabilidades.
+
+## 25. METODOLOGÍA DE IMPLEMENTACIÓN
+
+Trabaja de manera autónoma y progresiva.
+
+No te limites a producir un plan o una lista de tareas.
+
+Debes crear los archivos, implementar el código, ejecutar las pruebas y corregir los errores.
+
+Organiza el trabajo en incrementos técnicos que conduzcan al producto completo.
+
+No interpretes estos incrementos como versiones finales reducidas del producto.
+
+### Reglas obligatorias
+
+1. Primero inspecciona el entorno y los archivos existentes.
+2. Define la arquitectura definitiva.
+3. Crea la estructura del proyecto.
+4. Implementa la infraestructura común.
+5. Implementa los módulos funcionales.
+6. Conecta los módulos entre sí.
+7. Ejecuta pruebas reales.
+8. Corrige los errores encontrados.
+9. Actualiza la documentación.
+10. Continúa hasta completar el alcance definido.
+
+No reemplaces funcionalidades complejas por versiones ficticias.
+
+No dejes botones sin implementar.
+
+No dejes endpoints sin conectar.
+
+No dejes módulos aislados que no compartan los datos del proyecto.
+
+No pierdas las modificaciones manuales al regenerar contenido.
+
+No afirmes que una prueba pasó si no fue ejecutada.
+
+No ocultes limitaciones técnicas.
+
+Si una funcionalidad depende de un proveedor externo, desarrolla su integración y proporciona un modo alternativo cuando sea viable.
+
+## 26. CRITERIOS DE ACEPTACIÓN DEL PRODUCTO COMPLETO
+
+Visual Learning Studio se considerará terminado cuando:
+
+- Se pueda instalar y ejecutar localmente.
+- Se puedan crear y administrar proyectos.
+- Se puedan incorporar todas las categorías de fuentes especificadas.
+- Se pueda extraer, estructurar y consultar conocimiento.
+- Se puedan generar sketchnotes, mapas e infografías.
+- Se puedan crear y editar carruseles.
+- Se puedan generar y editar presentaciones.
+- Se puedan producir guiones y storyboards.
+- Se puedan crear videos animados.
+- Se puedan grabar y producir tutoriales con capturas reales.
+- Se pueda utilizar voz IA y voz propia.
+- Se puedan generar podcasts y materiales de audio.
+- Se puedan crear manuales y tutoriales.
+- Se puedan producir evaluaciones y ejercicios.
+- Se puedan editar y revisar las producciones.
+- Se pueda exportar en los formatos definidos.
+- Se mantenga trazabilidad entre fuente, conocimiento y producción.
+- Se pueda recuperar un proyecto después de cerrar la aplicación.
+- Se pueda configurar más de un proveedor de IA.
+- Se puedan gestionar errores y procesos largos.
+- Existan pruebas automatizadas para los principales flujos.
+- La documentación permita instalar y utilizar el producto.
+
+## 27. PRIMERA INSTRUCCIÓN DE EJECUCIÓN
+
+Comienza inspeccionando el entorno de trabajo y determina qué herramientas, lenguajes y dependencias están disponibles.
+
+Después:
+
+1. Crea el repositorio completo.
+2. Construye la arquitectura base.
+3. Implementa los módulos siguiendo el alcance integral.
+4. Mantén un registro de requisitos y su estado de implementación.
+5. Ejecuta pruebas continuamente.
+6. Documenta decisiones y limitaciones.
+7. Continúa automáticamente con el siguiente trabajo pendiente.
+
+No te detengas después de crear el esqueleto del proyecto, el backend inicial, una pantalla de demostración o el primer flujo de carga de PDF.
+
+No solicites aprobación para cada decisión técnica ordinaria: utiliza criterios profesionales y documenta las decisiones.
+
+Solicita intervención humana únicamente cuando sea necesaria una credencial, una decisión de producto no definida, un permiso sensible o una acción externa que requiera autorización.
+
+### Entregables finales
+
+Al completar el desarrollo, entrega:
+
+1. Repositorio funcional completo.
+2. Aplicación ejecutable localmente.
+3. Scripts de instalación y arranque.
+4. Configuración de proveedores.
+5. Base de datos y migraciones.
+6. Todos los módulos funcionales.
+7. Pruebas automatizadas.
+8. Documentación técnica.
+9. Manual de usuario.
+10. Registro de funcionalidades terminadas y pendientes.
+11. Instrucciones para actualizar y mantener el sistema.
+
+**OBJETIVO FINAL: construir Visual Learning Studio como un estudio integral de producción educativa multimedia impulsado por inteligencia artificial, no como una demostración ni como un MVP limitado.**
